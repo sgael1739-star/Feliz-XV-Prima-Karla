@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Felices 15 Años - Karla</title>
+    <style>
+        /* --- FONDO AJUSTADO PANORÁMICO --- */
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', serif;
+            /* Usa exactamente el nombre de tu imagen aquí */
+            background-image: url('Img-Karla.png');
+            background-size: 100% 100%;
+            /* Estira la imagen para que se adapte exacto a la pantalla del monitor */
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+        }
+        /* Capa sutil para suavizar el fondo y mejorar la lectura */
+        
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            /* Capa clara para no perder los tonos blancos del diseño */
+            z-index: 1;
+        }
+        /* --- APARTADO 1: BIENVENIDA --- */
+        
+        .bienvenida-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            transition: opacity 0.8s ease, visibility 0.8s;
+        }
+        
+        .bienvenida-screen h1 {
+            color: #1e3d59;
+            font-size: 4rem;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            text-align: center;
+        }
+        
+        .btn-comenzar {
+            background-color: #4169E1;
+            color: white;
+            border: none;
+            padding: 15px 45px;
+            font-size: 1.4rem;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s, background-color 0.2s;
+            font-family: 'Georgia', serif;
+        }
+        
+        .btn-comenzar:hover {
+            transform: scale(1.05);
+            background-color: #1e3d59;
+        }
+        /* --- APARTADO 2: CARTA ESTILO CAPTURA --- */
+        
+        .carta-container {
+            position: relative;
+            z-index: 5;
+            background: rgba(245, 247, 250, 0.95);
+            /* Color suave similar a la captura */
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            max-width: 580px;
+            width: 85%;
+            text-align: center;
+            border: 1px solid rgba(162, 194, 232, 0.5);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1s ease, visibility 1s;
+        }
+        
+        .carta-container h2 {
+            color: #1e3d59;
+            font-size: 3rem;
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+        
+        .carta-container h3 {
+            color: #6495ED;
+            font-size: 1.4rem;
+            margin-bottom: 30px;
+        }
+        
+        .texto-carta {
+            color: #333333;
+            font-size: 1.15rem;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 20px;
+        }
+        /* --- PÉTALOS AZULES --- */
+        
+        .petalo {
+            position: absolute;
+            background-color: #6495ED;
+            border-radius: 15px 0 15px 10px;
+            opacity: 0.75;
+            z-index: 2;
+            pointer-events: none;
+            animation: caer linear infinite;
+        }
+        
+        @keyframes caer {
+            0% {
+                top: -10%;
+                transform: translateX(0) rotate(0deg);
+            }
+            100% {
+                top: 110%;
+                transform: translateX(120px) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="overlay"></div>
+
+    <div class="bienvenida-screen" id="pantallaBienvenida">
+        <h1>¡Feliz Cumpleaños!</h1>
+        <button class="btn-comenzar" id="btnActivar">Abrir Carta</button>
+    </div>
+
+    <div class="carta-container" id="contenedorCarta">
+        <h2>¡Felices 15 Años!</h2>
+        <h3>Para mi querida prima</h3>
+        <div class="texto-carta">
+            <p>Querida prima,</p>
+            <p>Hoy celebras una etapa mágica e inolvidable. Que esta nueva etapa de tu vida esté llena de sueños cumplidos, alegrías interminables y momentos hermosos.</p>
+            <p>Siempre recuerda lo especial que eres para todos nosotros. ¡Disfruta tu día al máximo!</p>
+        </div>
+    </div>
+
+    <audio id="musicaFondo" src="Can-karla.mp3" loop></audio>
+
+    <script>
+        const btnActivar = document.getElementById('btnActivar');
+        const pantallaBienvenida = document.getElementById('pantallaBienvenida');
+        const contenedorCarta = document.getElementById('contenedorCarta');
+        const musica = document.getElementById('musicaFondo');
+
+        btnActivar.addEventListener('click', () => {
+            // Activar Música
+            musica.play().catch(error => console.log("Audio listo"));
+
+            // Cambiar Pantallas
+            pantallaBienvenida.style.opacity = '0';
+            pantallaBienvenida.style.visibility = 'hidden';
+
+            contenedorCarta.style.visibility = 'visible';
+            contenedorCarta.style.opacity = '1';
+
+            // Activar Pétalos
+            setInterval(crearPetalo, 250);
+        });
+
+        function crearPetalo() {
+            const petalo = document.createElement('div');
+            petalo.classList.add('petalo');
+
+            const tamaño = Math.random() * 15 + 10;
+            petalo.style.width = `${tamaño}px`;
+            petalo.style.height = `${tamaño * 1.5}px`;
+            petalo.style.left = Math.random() * window.innerWidth + 'px';
+
+            const duracion = Math.random() * 4 + 5;
+            petalo.style.animationDuration = duration + 's';
+
+            const tonosAzules = ['#4169E1', '#6495ED', '#87CEEB', '#00BFFF'];
+            const colorAleatorio = tonosAzules[Math.floor(Math.random() * tonosAzules.length)];
+            petalo.style.backgroundColor = colorAleatorio;
+
+            document.body.appendChild(petalo);
+
+            setTimeout(() => {
+                petalo.remove();
+            }, duracion * 1000);
+        }
+    </script>
+</body>
+
+</html>
